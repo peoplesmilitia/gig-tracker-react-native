@@ -193,3 +193,22 @@ Include a short reflection addressing the following questions.
 - Choose one line or short block of code from your project. Paste it below and explain what it does and why it is necessary for your application.
 
 ***ENTER YOUR RESPONSE TO THE REFLECTION PROMPT HERE***
+
+- Setting up the Android emulator was a bit tricky at first because I had to make sure my Java 17 and Android SDK paths were set up properly. I also ran into a path issue and status bar overlap after moving my project folder around, but clearing the Metro cache (npx expo start -c) and adding some status bar padding fixed it.
+
+- I used simple state-based navigation in App.js with a currentScreen variable that holds the name of whichever screen is active. I passed down an onNavigate function as a prop to my screens so that clicking the buttons on DashboardScreen updates the state and switches the view.
+
+- I built a MetricCard component in src/components/MetricCard.js that takes in props like title, value, and subtitle to render a styled card box. I used it inside GigMetricsScreen.js four separate times to display all the different stats cleanly.
+
+- Commit Message: Added reusable custom button, metric card and input field components
+
+Explanation: This commit was a big step forward because it created all the core UI building blocks for the app by making CustomButton, MetricCard, and InputField early on, it made building the actual screen layouts way faster and kept my code organized.
+
+- grid: {
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  marginHorizontal: -6,
+  marginBottom: 20,
+},
+
+Explanation: This block of code in GigMetricsScreen.js sets up the container for the metrics display. Using flexDirection: 'row' along with flexWrap: 'wrap' forces the metric cards to wrap into two rows, creating the 2x2 grid required by the assignment specs.
