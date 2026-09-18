@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
 import MetricCard from '../components/MetricCard';
 import CustomButton from '../components/CustomButton';
 
+// This displays static metric cards
 export default function GigMetricsScreen({ onNavigate }) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
@@ -22,6 +23,7 @@ export default function GigMetricsScreen({ onNavigate }) {
   );
 }
 
+// This configures status bar spacing and uses flex wrapping to format the cards
 const styles = StyleSheet.create({
   container: {
     flex: 1,

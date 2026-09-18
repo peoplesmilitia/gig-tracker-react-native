@@ -202,7 +202,7 @@ Include a short reflection addressing the following questions.
 
 - Commit Message: Added reusable custom button, metric card and input field components
 
-Explanation: This commit was a big step forward because it created all the core UI building blocks for the app by making CustomButton, MetricCard, and InputField early on, it made building the actual screen layouts way faster and kept my code organized.
+Explanation: I made this commit right at the start to get my core components built out first. Setting up CustomButton, MetricCard, and InputField early saved me a lot of time later when I was putting together the actual screen layouts.
 
 - grid: {
   flexDirection: 'row',
@@ -211,4 +211,4 @@ Explanation: This commit was a big step forward because it created all the core 
   marginBottom: 20,
 },
 
-Explanation: This block of code in GigMetricsScreen.js sets up the container for the metrics display. Using flexDirection: 'row' along with flexWrap: 'wrap' forces the metric cards to wrap into two rows, creating the 2x2 grid required by the assignment specs.
+Explanation: I used this block in GigMetricsScreen.js to lay out the metric cards. By combining flexDirection: 'row' with flexWrap: 'wrap', the cards automatically wrap onto a second line instead of squishing together, which gives me that required 2x2 grid.

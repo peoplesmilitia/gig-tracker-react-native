@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import CustomButton from '../components/CustomButton';
 
+// This renders the home screen with the app title, description, and navigation buttons.
 export default function DashboardScreen({ onNavigate }) {
   return (
     <View style={styles.container}>
@@ -25,6 +26,7 @@ export default function DashboardScreen({ onNavigate }) {
   );
 }
 
+// This centers the content on the screen and sets up the text size and button spacing
 const styles = StyleSheet.create({
   container: {
     flex: 1,

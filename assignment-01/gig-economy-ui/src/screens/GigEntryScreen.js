@@ -3,6 +3,7 @@ import { ScrollView, Text, StyleSheet, View, StatusBar } from 'react-native';
 import InputField from '../components/InputField';
 import CustomButton from '../components/CustomButton';
 
+// This renders the form UI for entering gig details with static initial values
 export default function GigEntryScreen({ onNavigate }) {
   const [date, setDate] = useState('2026-09-18');
   const [jobTitle, setJobTitle] = useState('Food Delivery');
@@ -28,6 +29,7 @@ export default function GigEntryScreen({ onNavigate }) {
   );
 }
 
+// This sets up scroll view padding and top spacing to avoid overlapping the Android status bar
 const styles = StyleSheet.create({
   container: {
     flex: 1,

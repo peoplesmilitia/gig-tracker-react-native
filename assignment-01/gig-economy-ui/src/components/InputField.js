@@ -1,22 +1,24 @@
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 
+// This renders a labeled text input field for form entries
 export default function InputField({ label, placeholder, value, onChangeText, keyboardType = 'default' }) {
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>{label}</Text>
+      {label && <Text style={styles.label}>{label}</Text>}
       <TextInput
         style={styles.input}
         placeholder={placeholder}
+        placeholderTextColor="#94a3b8"
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
-        placeholderTextColor="#94a3b8"
       />
     </View>
   );
 }
 
+// This controls the spacing, borders, and text styles for the form input boxes and labels
 const styles = StyleSheet.create({
   container: {
     marginBottom: 16,
