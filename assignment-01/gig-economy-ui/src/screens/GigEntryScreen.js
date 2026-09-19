@@ -22,7 +22,7 @@ export default function GigEntryScreen({ onNavigate }) {
       <InputField label="Rating / Satisfaction" placeholder="e.g. 5/5" value={rating} onChangeText={setRating} />
 
       <View style={styles.actions}>
-        <CustomButton title="Save Entry (Static)" onPress={() => {}} />
+        <CustomButton title="Save Entry" onPress={() => {}} />
         <CustomButton title="Back to Dashboard" variant="secondary" onPress={() => onNavigate('Dashboard')} />
       </View>
     </ScrollView>
