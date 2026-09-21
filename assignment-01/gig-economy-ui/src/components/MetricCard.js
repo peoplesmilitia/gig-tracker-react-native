@@ -10,6 +10,7 @@ export default function MetricCard({ title, value, subtitle }) {
     </View>
   );
 }
+
 // This defines the card box layout, background colors, and text sizes for each metric item
 const styles = StyleSheet.create({
   card: {
