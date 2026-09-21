@@ -5,10 +5,10 @@ import CustomButton from '../components/CustomButton';
 
 // This renders the form UI for entering gig details with static initial values
 export default function GigEntryScreen({ onNavigate }) {
-  const [date, setDate] = useState('2026-09-18');
-  const [jobTitle, setJobTitle] = useState('Food Delivery');
-  const [category, setCategory] = useState('Courier');
-  const [value, setValue] = useState('45.50');
+  const [date, setDate] = useState('2026-09-21');
+  const [jobTitle, setJobTitle] = useState('Website Landing Page');
+  const [category, setCategory] = useState('Web Design');
+  const [value, setValue] = useState('450.00');
   const [rating, setRating] = useState('5/5');
 
   return (
@@ -16,8 +16,8 @@ export default function GigEntryScreen({ onNavigate }) {
       <Text style={styles.header}>New Gig Entry</Text>
       
       <InputField label="Date" placeholder="YYYY-MM-DD" value={date} onChangeText={setDate} />
-      <InputField label="Job Title" placeholder="e.g. Uber Eats Ride" value={jobTitle} onChangeText={setJobTitle} />
-      <InputField label="Category" placeholder="e.g. Rideshare, Delivery" value={category} onChangeText={setCategory} />
+      <InputField label="Job Title" placeholder="e.g. Website Landing Page" value={jobTitle} onChangeText={setJobTitle} />
+      <InputField label="Category" placeholder="e.g. Web Design, Mobile Dev" value={category} onChangeText={setCategory} />
       <InputField label="Value ($)" placeholder="0.00" value={value} onChangeText={setValue} keyboardType="numeric" />
       <InputField label="Rating / Satisfaction" placeholder="e.g. 5/5" value={rating} onChangeText={setRating} />
 

@@ -9,10 +9,10 @@ export default function GigMetricsScreen({ onNavigate }) {
       <Text style={styles.header}>Gig Metrics</Text>
       
       <View style={styles.grid}>
-        <MetricCard title="Total Gigs" value="24" subtitle="This Month" />
-        <MetricCard title="Total Earnings" value="$1,280.50" subtitle="Gross Income" />
-        <MetricCard title="Average Rating" value="4.8 / 5" subtitle="Customer Score" />
-        <MetricCard title="Most Common" value="Courier" subtitle="Primary Category" />
+        <MetricCard title="Total Gigs" value="12" subtitle="This Month" />
+        <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
+        <MetricCard title="Average Rating" value="5.0 / 5" subtitle="Customer Score" />
+        <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
       </View>
 
       <View style={styles.footer}>

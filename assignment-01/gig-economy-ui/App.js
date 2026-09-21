@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, StatusBar } from 'react-native';
+import { useState } from 'react';
+import { View, StyleSheet, StatusBar } from 'react-native';
 import DashboardScreen from './src/screens/DashboardScreen';
 import GigEntryScreen from './src/screens/GigEntryScreen';
 import GigMetricsScreen from './src/screens/GigMetricsScreen';
@@ -20,10 +20,10 @@ export default function App() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#f8fafc" />
       {renderScreen()}
-    </SafeAreaView>
+    </View>
   );
 }
 
