@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 
 // This renders a labeled text input field for form entries

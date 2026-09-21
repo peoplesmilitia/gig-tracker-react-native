@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, Text, StyleSheet, View, StatusBar } from 'react-native';
 import InputField from '../components/InputField';
 import CustomButton from '../components/CustomButton';

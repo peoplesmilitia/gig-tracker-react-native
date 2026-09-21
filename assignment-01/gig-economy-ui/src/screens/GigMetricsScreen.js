@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, Text, StyleSheet, ScrollView, StatusBar } from 'react-native';
 import MetricCard from '../components/MetricCard';
 import CustomButton from '../components/CustomButton';
