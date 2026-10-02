@@ -9,10 +9,18 @@ export default function GigMetricsScreen({ onNavigate }) {
       <Text style={styles.header}>Gig Metrics</Text>
       
       <View style={styles.grid}>
-        <MetricCard title="Total Gigs" value="12" subtitle="This Month" />
-        <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
-        <MetricCard title="Average Rating" value="5.0 / 5" subtitle="Customer Score" />
-        <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
+        <View style={styles.cardContainer}>
+          <MetricCard title="Total Gigs" value="12" subtitle="This Month" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Average Rating" value="5.0 / 5" subtitle="Customer Score" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
+        </View>
       </View>
 
       <View style={styles.footer}>
@@ -29,20 +37,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafc',
   },
   content: {
-    padding: 20,
-    paddingTop: (StatusBar.currentHeight || 20) + 16,
+    padding: 14,
+    paddingTop: (StatusBar.currentHeight || 20) + 28,
   },
   header: {
     fontSize: 24,
     fontWeight: '700',
     color: '#0f172a',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: -6,
+    justifyContent: 'space-between',
     marginBottom: 20,
+  },
+  cardContainer: {
+    width: '49.5%',
+    marginBottom: 16,
   },
   footer: {
     marginTop: 10,

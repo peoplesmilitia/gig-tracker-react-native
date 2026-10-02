@@ -207,8 +207,8 @@ Explanation: I made this commit right at the start to get my core components bui
 - grid: {
   flexDirection: 'row',
   flexWrap: 'wrap',
-  marginHorizontal: -6,
+  justifyContent: 'space-between',
   marginBottom: 20,
 },
 
-Explanation: I used this block in GigMetricsScreen.js to lay out the metric cards. By combining flexDirection: 'row' with flexWrap: 'wrap', the cards automatically wrap onto a second line instead of squishing together, which gives me that required 2x2 grid.
+Explanation: I used this block in GigMetricsScreen.js to lay out the metric cards. By combining flexDirection: 'row' with flexWrap: 'wrap' and space-between justification, the cards automatically wrap onto a second line in a clean 2x2 grid without squishing or awkward text wrapping.
