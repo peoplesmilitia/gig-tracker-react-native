@@ -16,7 +16,7 @@ export default function GigMetricsScreen({ onNavigate }) {
           <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
         </View>
         <View style={styles.cardContainer}>
-          <MetricCard title="Average Rating" value="5.0 / 5" subtitle="Customer Score" />
+          <MetricCard title="Average Rating" value="5 / 5" subtitle="Customer Score" />
         </View>
         <View style={styles.cardContainer}>
           <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
