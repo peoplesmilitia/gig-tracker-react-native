@@ -30,19 +30,21 @@ export default function GigMetricsScreen({ onNavigate }) {
   );
 }
 
-// This configures status bar spacing and uses flex wrapping to format the cards
+// This offsets the layout slightly from the top and formats the grid spacing
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
   },
   content: {
-    padding: 14,
-    paddingTop: (StatusBar.currentHeight || 20) + 28,
+    flexGrow: 1,
+    justifyContent: 'flex-start',
+    padding: 16,
+    paddingTop: 105,
   },
   header: {
-    fontSize: 24,
-    fontWeight: '700',
+    fontSize: 30,
+    fontWeight: '800',
     color: '#0f172a',
     marginBottom: 24,
   },
@@ -50,13 +52,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   cardContainer: {
-    width: '49.5%',
+    width: '49%',
     marginBottom: 16,
   },
   footer: {
-    marginTop: 10,
+    marginTop: 4,
   },
 });
