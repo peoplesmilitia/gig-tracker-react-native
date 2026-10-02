@@ -194,7 +194,7 @@ Include a short reflection addressing the following questions.
 
 ***ENTER YOUR RESPONSE TO THE REFLECTION PROMPT HERE***
 
-- Setting up the Android emulator was a bit tricky at first because I had to make sure my Java 17 and Android SDK paths were set up properly. I also ran into a path issue and status bar overlap after moving my project folder around, but clearing the Metro cache (npx expo start -c) and adding some status bar padding fixed it.
+- Setting up the Android emulator took some configuration with Java 17 and Android SDK paths. I also ran into a Windows maximum path length error with the deep GitHub Classroom folder structure. Shortening the local root folder name completely resolved the path issue and got both `npx expo start` and `npx expo run:android` working smoothly.
 
 - I used simple state-based navigation in App.js with a currentScreen variable that holds the name of whichever screen is active. I passed down an onNavigate function as a prop to my screens so that clicking the buttons on DashboardScreen updates the state and switches the view.
 
