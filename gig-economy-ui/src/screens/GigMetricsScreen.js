@@ -9,10 +9,18 @@ export default function GigMetricsScreen({ onNavigate }) {
       <Text style={styles.header}>Gig Metrics</Text>
       
       <View style={styles.grid}>
-        <MetricCard title="Total Gigs" value="12" subtitle="This Month" />
-        <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
-        <MetricCard title="Average Rating" value="5.0 / 5" subtitle="Customer Score" />
-        <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
+        <View style={styles.cardContainer}>
+          <MetricCard title="Total Gigs" value="12" subtitle="This Month" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Total Earnings" value="$3,450.00" subtitle="Gross Income" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Average Rating" value="5 / 5" subtitle="Customer Score" />
+        </View>
+        <View style={styles.cardContainer}>
+          <MetricCard title="Most Common" value="Web Design" subtitle="Primary Category" />
+        </View>
       </View>
 
       <View style={styles.footer}>
@@ -22,29 +30,35 @@ export default function GigMetricsScreen({ onNavigate }) {
   );
 }
 
-// This configures status bar spacing and uses flex wrapping to format the cards
+// This offsets the layout slightly from the top and formats the grid spacing
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
   },
   content: {
-    padding: 20,
-    paddingTop: (StatusBar.currentHeight || 20) + 16,
+    flexGrow: 1,
+    justifyContent: 'flex-start',
+    padding: 16,
+    paddingTop: 105,
   },
   header: {
-    fontSize: 24,
-    fontWeight: '700',
+    fontSize: 30,
+    fontWeight: '800',
     color: '#0f172a',
-    marginBottom: 20,
+    marginBottom: 24,
   },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginHorizontal: -6,
-    marginBottom: 20,
+    justifyContent: 'space-between',
+    marginBottom: 24,
+  },
+  cardContainer: {
+    width: '49%',
+    marginBottom: 16,
   },
   footer: {
-    marginTop: 10,
+    marginTop: 4,
   },
 });
