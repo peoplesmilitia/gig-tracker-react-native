@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderWidth: 1,
     borderColor: '#e2e8f0',
+    alignItems: 'center',
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -32,15 +33,18 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#64748b',
     marginBottom: 8,
+    textAlign: 'center',
   },
   value: {
     fontSize: 20,
     fontWeight: '700',
     color: '#0f172a',
     marginBottom: 4,
+    textAlign: 'center',
   },
   subtitle: {
     fontSize: 12,
     color: '#94a3b8',
+    textAlign: 'center',
   },
 });
