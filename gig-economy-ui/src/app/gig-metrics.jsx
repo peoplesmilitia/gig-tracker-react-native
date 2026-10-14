@@ -59,9 +59,9 @@ export default function GigMetricsScreen() {
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
       <View style={styles.cardContainer}>
-        <MetricCard title="Total Entries" value={totalEntries} />
+        <MetricCard title="Total Gigs" value={totalEntries} />
         <MetricCard title="Total Earnings" value={`$${totalValue.toFixed(2)}`} />
-        <MetricCard title="Average Shift Value" value={`$${averageValue}`} />
+        <MetricCard title="Average Gig Value" value={`$${averageValue}`} />
         <MetricCard title="Highest-Value Gig" value={`$${highestValue}`} />
         <MetricCard title="Average Rating" value={averageRating !== 'N/A' ? `${averageRating} / 5` : 'N/A'} />
       </View>
