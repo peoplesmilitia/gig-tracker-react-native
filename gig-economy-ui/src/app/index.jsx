@@ -1,77 +1,94 @@
-import { StyleSheet, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useAuth } from '../context/AuthContext';
+import { useGigs } from '../context/GigsContext';
+import CustomButton from '../components/CustomButton';
 
 export default function DashboardScreen() {
   const router = useRouter();
+  const { user, logout } = useAuth();
+  const { gigs, loading } = useGigs();
+
+  const handleLogout = () => {
+    logout();
+    router.replace('/login');
+  };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.header}>Gig Tracker Dashboard</Text>
-      <Text style={styles.subtitle}>
-        Welcome to the Gig Tracker Dashboard! Here you can log new gigs, view your shift history, and track your performance metrics across all your gig platforms.
-      </Text>
+    <View style={styles.container}>
+      <View style={styles.card}>
+        <Text style={styles.greeting}>Welcome back,</Text>
+        <Text style={styles.name}>{user?.name || 'User'}</Text>
+        <Text style={styles.email}>{user?.email}</Text>
+      </View>
 
-      <TouchableOpacity 
-        style={styles.button} 
-        onPress={() => router.push('/gig-entry')}
-      >
-        <Text style={styles.buttonText}>Log New Gig</Text>
-      </TouchableOpacity>
+      <View style={styles.statsCard}>
+        <Text style={styles.statsTitle}>Overview</Text>
+        <Text style={styles.statsText}>
+          Total Records: {loading ? 'Loading...' : gigs.length}
+        </Text>
+      </View>
 
-      <TouchableOpacity 
-        style={[styles.button, styles.secondaryButton]} 
-        onPress={() => router.push('/gig-list')}
-      >
-        <Text style={[styles.buttonText, styles.secondaryButtonText]}>View Shift History</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity 
-        style={[styles.button, styles.secondaryButton]} 
-        onPress={() => router.push('/gig-metrics')}
-      >
-        <Text style={[styles.buttonText, styles.secondaryButtonText]}>View Metrics</Text>
-      </TouchableOpacity>
-    </ScrollView>
+      <View style={styles.buttonContainer}>
+        <CustomButton
+          title="New Gig Entry"
+          onPress={() => router.push('/gig-entry')}
+        />
+        <View style={{ height: 10 }} />
+        <CustomButton
+          title="Logout"
+          onPress={handleLogout}
+        />
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
-    backgroundColor: '#f5f5f5',
-    flexGrow: 1,
-    justifyContent: 'center',
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#fff',
   },
-  header: {
-    fontSize: 28,
+  card: {
+    padding: 16,
+    borderRadius: 8,
+    backgroundColor: '#f1f5f9',
+    marginBottom: 16,
+  },
+  greeting: {
+    fontSize: 14,
+    color: '#64748b',
+  },
+  name: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#0f172a',
+  },
+  email: {
+    fontSize: 14,
+    color: '#64748b',
+    marginTop: 2,
+  },
+  statsCard: {
+    padding: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    marginBottom: 20,
+  },
+  statsTitle: {
+    fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 8,
-    textAlign: 'center',
-    color: '#333',
+    color: '#0f172a',
   },
-  subtitle: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    marginBottom: 24,
-    paddingHorizontal: 8,
+  statsText: {
+    fontSize: 15,
+    color: '#334155',
   },
-  button: {
-    backgroundColor: '#007AFF',
-    paddingVertical: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  buttonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  secondaryButton: {
-    backgroundColor: '#e5e5ea',
-  },
-  secondaryButtonText: {
-    color: '#333',
+  buttonContainer: {
+    marginTop: 'auto',
+    marginBottom: 20,
   },
 });

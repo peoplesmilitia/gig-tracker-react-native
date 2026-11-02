@@ -1,69 +1,69 @@
-import { useState, useCallback } from 'react';
-import { StyleSheet, Text, View, ScrollView, ActivityIndicator } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
+import { useGigs } from '../context/GigsContext';
 import MetricCard from '../components/MetricCard';
 
 export default function GigMetricsScreen() {
-  const [gigs, setGigs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { gigs, loading, error } = useGigs();
 
-  const fetchMetricsData = async () => {
-    try {
-      setLoading(true);
-      setError('');
-      const response = await fetch('http://10.0.2.2:4000/sample-entries');
-      if (!response.ok) {
-        throw new Error(`Server returned status ${response.status}`);
-      }
-      const data = await response.json();
-      setGigs(data.records || []);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      fetchMetricsData();
-    }, [])
-  );
-
-  if (loading) {
+  if (loading && gigs.length === 0) {
     return (
       <View style={styles.centerContainer}>
         <ActivityIndicator size="large" color="#007AFF" />
+        <Text style={styles.statusText}>Calculating metrics...</Text>
       </View>
     );
   }
 
-  const totalEntries = gigs.length;
-  const totalValue = gigs.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
-  const averageValue = totalEntries > 0 ? (totalValue / totalEntries).toFixed(2) : '0.00';
+  if (error && gigs.length === 0) {
+    return (
+      <View style={styles.centerContainer}>
+        <Text style={styles.errorText}>{error}</Text>
+      </View>
+    );
+  }
 
-  const ratedGigs = gigs.filter((item) => item.rating != null);
-  const averageRating = ratedGigs.length > 0
-    ? (ratedGigs.reduce((sum, item) => sum + Number(item.rating), 0) / ratedGigs.length).toFixed(1)
-    : 'N/A';
+  const totalGigs = gigs.length;
 
-  const highestValue = totalEntries > 0
-    ? Math.max(...gigs.map((item) => Number(item.value) || 0)).toFixed(2)
-    : '0.00';
+  const totalEarnings = gigs.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
+
+  const averageRating =
+    totalGigs > 0
+      ? (gigs.reduce((sum, item) => sum + (Number(item.rating) || 0), 0) / totalGigs).toFixed(1)
+      : '0.0';
+
+  const highestValue =
+    totalGigs > 0
+      ? Math.max(...gigs.map((item) => Number(item.value) || 0)).toFixed(2)
+      : '0.00';
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.header}>Gig Metrics & Summary</Text>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.title}>Performance Metrics</Text>
 
-      {error ? <Text style={styles.errorText}>{error}</Text> : null}
+      <View style={styles.grid}>
+        <MetricCard
+          title="Total Gigs"
+          value={totalGigs.toString()}
+          subtitle="Completed records"
+        />
 
-      <View style={styles.cardContainer}>
-        <MetricCard title="Total Gigs" value={totalEntries} />
-        <MetricCard title="Total Earnings" value={`$${totalValue.toFixed(2)}`} />
-        <MetricCard title="Average Gig Value" value={`$${averageValue}`} />
-        <MetricCard title="Highest-Value Gig" value={`$${highestValue}`} />
-        <MetricCard title="Average Rating" value={averageRating !== 'N/A' ? `${averageRating} / 5` : 'N/A'} />
+        <MetricCard
+          title="Total Earnings"
+          value={`$${totalEarnings.toFixed(2)}`}
+          subtitle="All-time earnings"
+        />
+
+        <MetricCard
+          title="Average Rating"
+          value={`${averageRating} / 5`}
+          subtitle="Customer feedback"
+        />
+
+        <MetricCard
+          title="Highest Gig"
+          value={`$${highestValue}`}
+          subtitle="Single top entry"
+        />
       </View>
     </ScrollView>
   );
@@ -71,29 +71,35 @@ export default function GigMetricsScreen() {
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+    backgroundColor: '#f8fafc',
+  },
+  content: {
     padding: 16,
-    backgroundColor: '#f5f5f5',
-    flexGrow: 1,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 16,
+    color: '#0f172a',
+  },
+  grid: {
+    gap: 12,
   },
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    padding: 20,
   },
-  header: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    textAlign: 'center',
-    color: '#333',
-  },
-  cardContainer: {
-    gap: 4,
+  statusText: {
+    marginTop: 8,
+    fontSize: 15,
+    color: '#64748b',
   },
   errorText: {
-    color: '#FF3B30',
+    fontSize: 15,
+    color: '#dc2626',
     textAlign: 'center',
-    marginBottom: 12,
   },
 });

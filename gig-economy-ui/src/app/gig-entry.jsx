@@ -1,159 +1,171 @@
 import { useState } from 'react';
-import { StyleSheet, Text, ScrollView, Keyboard, View } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { useGigs } from '../context/GigsContext';
 import InputField from '../components/InputField';
 import CustomButton from '../components/CustomButton';
 
 export default function GigEntryScreen() {
+  const { addGig } = useGigs();
+
+  const [date, setDate] = useState('');
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('');
   const [value, setValue] = useState('');
-  const [duration, setDuration] = useState('');
-  
-  const [errors, setErrors] = useState({});
+  const [rating, setRating] = useState('');
+  const [notes, setNotes] = useState('');
+
+  const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSave = () => {
-    Keyboard.dismiss();
+  const handleSave = async () => {
+    setErrorMessage('');
     setSuccessMessage('');
-    
-    const newErrors = {};
 
-    if (!title.trim()) {
-      newErrors.title = 'Title / Platform is required.';
-    }
-
-    if (!category.trim()) {
-      newErrors.category = 'Category is required.';
-    }
-
-    if (!value.trim()) {
-      newErrors.value = 'Value is required.';
-    } else if (isNaN(value) || Number(value) < 0) {
-      newErrors.value = 'Value must be a valid non-negative number.';
-    }
-
-    if (!duration.trim()) {
-      newErrors.duration = 'Duration is required.';
-    } else if (isNaN(duration) || Number(duration) <= 0) {
-      newErrors.duration = 'Duration must be a valid positive number.';
-    }
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
+    if (!date.trim() || !title.trim() || !category.trim() || !value.trim() || !rating.trim()) {
+      setErrorMessage('Please fill in all required fields.');
       return;
     }
 
-    setErrors({});
-    setSuccessMessage('Gig entry submitted successfully!');
-    setTitle('');
-    setCategory('');
-    setValue('');
-    setDuration('');
+    if (date.trim().length !== 10 || date.trim()[4] !== '-' || date.trim()[7] !== '-') {
+      setErrorMessage('Date must be formatted as YYYY-MM-DD.');
+      return;
+    }
 
-    setTimeout(() => {
-      setSuccessMessage('');
-    }, 3000);
+    const numericValue = Number(value);
+    if (isNaN(numericValue) || numericValue < 0) {
+      setErrorMessage('Value must be a valid positive number.');
+      return;
+    }
+
+    const numericRating = Number(rating);
+    if (isNaN(numericRating) || numericRating < 1 || numericRating > 5) {
+      setErrorMessage('Rating must be between 1 and 5.');
+      return;
+    }
+
+    setSubmitting(true);
+
+    const newGig = {
+      date: date.trim(),
+      title: title.trim(),
+      category: category.trim(),
+      value: numericValue,
+      rating: numericRating,
+      notes: notes.trim(),
+    };
+
+    const result = await addGig(newGig);
+
+    setSubmitting(false);
+
+    if (result.success) {
+      setSuccessMessage('Entry saved!');
+      setDate('');
+      setTitle('');
+      setCategory('');
+      setValue('');
+      setRating('');
+      setNotes('');
+    } else {
+      setErrorMessage(result.message || 'Could not save gig.');
+    }
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.header}>New Gig Entry</Text>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.heading}>Add New Gig</Text>
 
+      {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
       {successMessage ? <Text style={styles.successText}>{successMessage}</Text> : null}
 
-      <View style={styles.fieldContainer}>
-        <InputField 
-          label="Title / Platform" 
-          placeholder="e.g. Lunch delivery" 
-          value={title}
-          onChangeText={(text) => {
-            setTitle(text);
-            if (errors.title) setErrors((prev) => ({ ...prev, title: null }));
-          }}
-        />
-        {errors.title ? <Text style={styles.fieldError}>{errors.title}</Text> : null}
-      </View>
-
-      <View style={styles.fieldContainer}>
-        <InputField 
-          label="Category" 
-          placeholder="e.g. Food Delivery" 
-          value={category}
-          onChangeText={(text) => {
-            setCategory(text);
-            if (errors.category) setErrors((prev) => ({ ...prev, category: null }));
-          }}
-        />
-        {errors.category ? <Text style={styles.fieldError}>{errors.category}</Text> : null}
-      </View>
-
-      <View style={styles.fieldContainer}>
-        <InputField 
-          label="Value ($)" 
-          placeholder="0.00" 
-          keyboardType="numeric"
-          value={value}
-          onChangeText={(text) => {
-            setValue(text);
-            if (errors.value) setErrors((prev) => ({ ...prev, value: null }));
-          }}
-        />
-        {errors.value ? <Text style={styles.fieldError}>{errors.value}</Text> : null}
-      </View>
-
-      <View style={styles.fieldContainer}>
-        <InputField 
-          label="Duration (mins)" 
-          placeholder="0" 
-          keyboardType="numeric"
-          value={duration}
-          onChangeText={(text) => {
-            setDuration(text);
-            if (errors.duration) setErrors((prev) => ({ ...prev, duration: null }));
-          }}
-        />
-        {errors.duration ? <Text style={styles.fieldError}>{errors.duration}</Text> : null}
-      </View>
-
-      <CustomButton 
-        title="Submit Entry" 
-        onPress={handleSave} 
-        variant="primary"
+      <InputField
+        label="Date"
+        placeholder="2026-02-10"
+        value={date}
+        onChangeText={setDate}
       />
+
+      <InputField
+        label="Title"
+        placeholder="Food delivery run"
+        value={title}
+        onChangeText={setTitle}
+      />
+
+      <InputField
+        label="Category"
+        placeholder="Delivery"
+        value={category}
+        onChangeText={setCategory}
+      />
+
+      <InputField
+        label="Value ($)"
+        placeholder="25.50"
+        keyboardType="numeric"
+        value={value}
+        onChangeText={setValue}
+      />
+
+      <InputField
+        label="Rating (1-5)"
+        placeholder="5"
+        keyboardType="numeric"
+        value={rating}
+        onChangeText={setRating}
+      />
+
+      <InputField
+        label="Notes"
+        placeholder="Optional notes"
+        value={notes}
+        onChangeText={setNotes}
+      />
+
+      <View style={styles.btnWrapper}>
+        <CustomButton
+          title={submitting ? 'Saving...' : 'Add Gig'}
+          onPress={handleSave}
+          disabled={submitting}
+        />
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 16,
-    backgroundColor: '#f5f5f5',
-    flexGrow: 1,
+    flex: 1,
+    backgroundColor: '#ffffff',
   },
-  header: {
-    fontSize: 24,
+  content: {
+    padding: 20,
+    paddingBottom: 40,
+  },
+  heading: {
+    fontSize: 22,
     fontWeight: 'bold',
-    marginBottom: 20,
-    textAlign: 'center',
-    color: '#333',
+    marginBottom: 16,
+    color: '#1e293b',
   },
-  fieldContainer: {
-    marginBottom: 4,
-  },
-  fieldError: {
-    color: '#FF3B30',
-    fontSize: 12,
-    marginTop: -10,
+  errorText: {
+    backgroundColor: '#fee2e2',
+    color: '#b91c1c',
+    padding: 10,
+    borderRadius: 6,
     marginBottom: 12,
-    fontWeight: '500',
+    textAlign: 'center',
   },
   successText: {
-    color: '#34C759',
-    backgroundColor: '#D1FAD7',
+    backgroundColor: '#dcfce7',
+    color: '#15803d',
     padding: 10,
-    borderRadius: 8,
-    marginBottom: 16,
+    borderRadius: 6,
+    marginBottom: 12,
     textAlign: 'center',
-    fontWeight: '600',
+  },
+  btnWrapper: {
+    marginTop: 12,
   },
 });

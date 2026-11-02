@@ -1,62 +1,52 @@
-import { useState, useCallback } from 'react';
-import { StyleSheet, Text, View, FlatList, ActivityIndicator } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { View, Text, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
+import { useGigs } from '../context/GigsContext';
 
 export default function GigListScreen() {
-  const [gigs, setGigs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { gigs, loading, error } = useGigs();
 
-  const fetchGigs = async () => {
-    try {
-      setLoading(true);
-      setError('');
-      const response = await fetch('http://10.0.2.2:4000/sample-entries');
-      if (!response.ok) {
-        throw new Error(`Server returned status ${response.status}`);
-      }
-      const data = await response.json();
-      setGigs(data.records);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useFocusEffect(
-    useCallback(() => {
-      fetchGigs();
-    }, [])
+  const renderItem = ({ item }) => (
+    <View style={styles.card}>
+      <View style={styles.cardHeader}>
+        <Text style={styles.cardTitle}>{item.title}</Text>
+        <Text style={styles.cardValue}>${Number(item.value).toFixed(2)}</Text>
+      </View>
+      <Text style={styles.cardCategory}>{item.category}</Text>
+      <View style={styles.cardFooter}>
+        <Text style={styles.cardDate}>{item.date}</Text>
+        <Text style={styles.cardRating}>Rating: {item.rating}/5</Text>
+      </View>
+      {item.notes ? <Text style={styles.cardNotes}>{item.notes}</Text> : null}
+    </View>
   );
 
-  if (loading) {
+  if (loading && gigs.length === 0) {
     return (
       <View style={styles.centerContainer}>
         <ActivityIndicator size="large" color="#007AFF" />
+        <Text style={styles.statusText}>Loading records...</Text>
+      </View>
+    );
+  }
+
+  if (error && gigs.length === 0) {
+    return (
+      <View style={styles.centerContainer}>
+        <Text style={styles.errorText}>{error}</Text>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-      {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
-      <FlatList 
+      <FlatList
         data={gigs}
-        keyExtractor={(item) => item.id ? item.id.toString() : Math.random().toString()}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Text style={styles.platform}>{item.title || item.details?.platform}</Text>
-            <Text style={styles.detail}>Category: {item.category}</Text>
-            <Text style={styles.detail}>Value: ${item.value}</Text>
-            {item.details?.durationMinutes ? (
-              <Text style={styles.detail}>Duration: {item.details.durationMinutes} mins</Text>
-            ) : null}
-          </View>
-        )}
+        keyExtractor={(item, index) => (item.id ? item.id.toString() : index.toString())}
+        renderItem={renderItem}
+        contentContainerStyle={styles.listContent}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No gig records found.</Text>
+          <View style={styles.centerContainer}>
+            <Text style={styles.statusText}>No gig records found.</Text>
+          </View>
         }
       />
     </View>
@@ -66,42 +56,78 @@ export default function GigListScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f8fafc',
+  },
+  listContent: {
     padding: 16,
-    backgroundColor: '#f5f5f5',
+  },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 8,
+    padding: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0f172a',
+    flex: 1,
+  },
+  cardValue: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#16a34a',
+  },
+  cardCategory: {
+    fontSize: 14,
+    color: '#64748b',
+    marginBottom: 8,
+  },
+  cardFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    borderTopColor: '#f1f5f9',
+    paddingTop: 8,
+    marginTop: 4,
+  },
+  cardDate: {
+    fontSize: 12,
+    color: '#94a3b8',
+  },
+  cardRating: {
+    fontSize: 12,
+    color: '#0284c7',
+    fontWeight: '600',
+  },
+  cardNotes: {
+    fontSize: 13,
+    color: '#475569',
+    marginTop: 6,
+    fontStyle: 'italic',
   },
   centerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    padding: 20,
   },
-  card: {
-    backgroundColor: '#fff',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#eee',
-  },
-  platform: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 4,
-  },
-  detail: {
-    fontSize: 14,
-    color: '#666',
+  statusText: {
+    marginTop: 8,
+    fontSize: 15,
+    color: '#64748b',
   },
   errorText: {
-    color: '#FF3B30',
+    fontSize: 15,
+    color: '#dc2626',
     textAlign: 'center',
-    marginBottom: 12,
-  },
-  emptyText: {
-    textAlign: 'center',
-    color: '#888',
-    marginTop: 40,
-    fontSize: 16,
   },
 });
