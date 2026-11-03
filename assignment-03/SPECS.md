@@ -305,3 +305,15 @@ Include a short reflection addressing the following questions.
 - Choose one commit from your Git history that represents meaningful progress in this assignment. Include the commit message and explain what was implemented in that commit.
 
 ***ENTER YOUR RESPONSE TO THE REFLECTION PROMPT HERE***
+
+- User authentication is managed across the app using React Context inside `src/context/AuthContext.jsx`. The authentication state holds the active user details and JWT token in memory using standard `useState` hooks. Any screen or component across the app can check if someone is logged in and access authentication functions by calling the custom `useAuth()` hook.
+
+- The registration and login screens in the `app/` folder take user inputs and pass them to the `register` and `login` helper functions in `AuthContext.jsx`. These functions send network requests to the backend endpoints set up in `src/lib/api.js`. If the server returns an error or bad credentials, an error message appears directly on screen inside a red banner to give immediate feedback, while successful attempts update the state and navigate straight into the app.
+
+- I decided not to implement session persistence to keep the project focused on reliable in-memory state management and simple screen protection. Both the `user` and `token` variables initialize to `null` inside `AuthContext.jsx`. Since no credentials are saved to local device storage, the app always starts in an unauthenticated state on reload and immediately directs the user back to the login screen.
+
+- Protected backend routes are handled through the entry-related functions in `src/lib/api.js`. Every protected request attaches the stored JWT token to the request headers under `Authorization: Bearer <token>`. If the token is invalid or rejected by the backend with a `401 Unauthorized` status, the helper throws an error that our context catches to cleanly reset the auth state and log the user out.
+
+- A key challenge I ran into was getting a `java.net.SocketException: Connection reset` error inside the Android emulator whenever an authentication request was sent. This was caused by connection drops between the emulator address and the local port alongside stale Metro cache data. I resolved the issue by making sure my base URL was correctly pointing to `10.0.2.2:4000`, restarting the backend Express server, and restarting Metro with the cache cleared.
+
+- The commit representing meaningful progress is `renamed authcontent and gigscontent as "AuthContext" and "GigsContext" and completed their implementation.` In this commit, I cleaned up the file naming to follow standard PascalCase conventions and finalized the core shared state logic for both context files. This was a major milestone because it set up the shared data for user sessions and gig entries, allowing every screen to access and update records smoothly without re-fetching everything from scratch.
