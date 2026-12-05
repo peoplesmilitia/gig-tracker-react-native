@@ -79,6 +79,16 @@ function RootLayoutContent() {
         }}
       />
       <Tabs.Screen
+        name="gig-documentation"
+        options={{
+          title: 'Proof',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="camera-outline" size={size} color={color} />
+          ),
+          href: isAuthenticated ? '/gig-documentation' : null,
+        }}
+      />
+      <Tabs.Screen
         name="login"
         options={{
           href: null,
