@@ -36,6 +36,11 @@ export default function DashboardScreen() {
         />
         <View style={{ height: 10 }} />
         <CustomButton
+          title="Gig Photo Documentation"
+          onPress={() => router.push('/gig-documentation')}
+        />
+        <View style={{ height: 10 }} />
+        <CustomButton
           title="Logout"
           onPress={handleLogout}
         />
