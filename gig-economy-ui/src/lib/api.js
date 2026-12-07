@@ -16,6 +16,12 @@ export function getApiBaseUrl() {
 
 const BASE_URL = getApiBaseUrl();
 
+function throwApiError(response, data, fallbackMessage) {
+  const error = new Error(data.error || data.message || fallbackMessage);
+  error.status = response.status;
+  throw error;
+}
+
 export const authApi = {
   login: async (email, password) => {
     const response = await fetch(`${BASE_URL}/auth/login`, {
@@ -27,7 +33,7 @@ export const authApi = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || 'Login failed');
+      throwApiError(response, data, 'Login failed');
     }
 
     return data;
@@ -43,7 +49,7 @@ export const authApi = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || 'Registration failed');
+      throwApiError(response, data, 'Registration failed');
     }
 
     return data;
@@ -59,7 +65,7 @@ export const authApi = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || 'Unauthorized');
+      throwApiError(response, data, 'Unauthorized');
     }
 
     return data;
@@ -77,7 +83,7 @@ export const gigApi = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || 'Failed to fetch entries');
+      throwApiError(response, data, 'Failed to fetch entries');
     }
 
     return data;
@@ -96,7 +102,7 @@ export const gigApi = {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || data.message || 'Failed to create entry');
+      throwApiError(response, data, 'Failed to create entry');
     }
 
     return data;

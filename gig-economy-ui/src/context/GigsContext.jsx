@@ -5,7 +5,7 @@ import { useAuth } from './AuthContext';
 const GigsContext = createContext(null);
 
 export function GigsProvider({ children }) {
-  const { token, isAuthenticated } = useAuth();
+  const { token, isAuthenticated, logout } = useAuth();
   const [gigs, setGigs] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -19,11 +19,15 @@ export function GigsProvider({ children }) {
       const data = await gigApi.getEntries(token);
       setGigs(data.records || []);
     } catch (err) {
+      if (err.status === 401) {
+        logout('Your session has expired. Please log in again.');
+        return;
+      }
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, logout]);
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -41,6 +45,11 @@ export function GigsProvider({ children }) {
       setGigs((prevGigs) => [record, ...prevGigs]);
       return { success: true, data: record };
     } catch (err) {
+      if (err.status === 401) {
+        const message = 'Your session has expired. Please log in again.';
+        logout(message);
+        return { success: false, message };
+      }
       return { success: false, message: err.message };
     }
   };

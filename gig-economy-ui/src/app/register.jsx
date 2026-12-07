@@ -27,8 +27,8 @@ export default function RegisterScreen() {
       return;
     }
 
-    if (password.length < 6) {
-      setClientError('Password must be at least 6 characters.');
+    if (password.length < 8) {
+      setClientError('Password must be at least 8 characters.');
       return;
     }
 
@@ -77,7 +77,7 @@ export default function RegisterScreen() {
           setClientError('');
           clearError();
         }}
-        placeholder="At least 6 characters"
+        placeholder="At least 8 characters"
         secureTextEntry
         autoCapitalize="none"
       />

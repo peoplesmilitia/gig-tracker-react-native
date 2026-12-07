@@ -10,10 +10,10 @@ function RootLayoutContent() {
   const segments = useSegments();
   const router = useRouter();
 
+  const inAuthGroup = segments[0] === 'login' || segments[0] === 'register';
+
   useEffect(() => {
     if (loading) return;
-
-    const inAuthGroup = segments[0] === 'login' || segments[0] === 'register';
 
     if (!isAuthenticated && !inAuthGroup) {
       router.replace('/login');
@@ -22,7 +22,7 @@ function RootLayoutContent() {
     }
   }, [isAuthenticated, loading, segments]);
 
-  if (loading) {
+  if (!isAuthenticated && !inAuthGroup) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <ActivityIndicator size="large" color="#007AFF" />

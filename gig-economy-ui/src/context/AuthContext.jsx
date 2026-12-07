@@ -41,10 +41,10 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const logout = () => {
+  const logout = (message = '') => {
     setToken(null);
     setUser(null);
-    setError('');
+    setError(typeof message === 'string' ? message : '');
   };
 
   const clearError = () => setError('');
