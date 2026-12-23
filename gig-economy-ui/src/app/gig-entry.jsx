@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useGigs } from '../context/GigsContext';
 import InputField from '../components/InputField';
 import CustomButton from '../components/CustomButton';
@@ -73,62 +74,88 @@ export default function GigEntryScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.heading}>Add New Gig</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.header}>
+        <Text style={styles.heading}>Add New Gig</Text>
+        <Text style={styles.subheading}>Log a completed shift or delivery run</Text>
+      </View>
 
-      {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
-      {successMessage ? <Text style={styles.successText}>{successMessage}</Text> : null}
+      {errorMessage ? (
+        <View style={styles.errorBanner}>
+          <Ionicons name="alert-circle-outline" size={18} color="#FCA5A5" />
+          <Text style={styles.errorText}>{errorMessage}</Text>
+        </View>
+      ) : null}
 
-      <InputField
-        label="Date"
-        placeholder="2026-02-10"
-        value={date}
-        onChangeText={setDate}
-      />
+      {successMessage ? (
+        <View style={styles.successBanner}>
+          <Ionicons name="checkmark-circle-outline" size={18} color="#6EE7B7" />
+          <Text style={styles.successText}>{successMessage}</Text>
+        </View>
+      ) : null}
 
-      <InputField
-        label="Title"
-        placeholder="Food delivery run"
-        value={title}
-        onChangeText={setTitle}
-      />
-
-      <InputField
-        label="Category"
-        placeholder="Delivery"
-        value={category}
-        onChangeText={setCategory}
-      />
-
-      <InputField
-        label="Value ($)"
-        placeholder="25.50"
-        keyboardType="numeric"
-        value={value}
-        onChangeText={setValue}
-      />
-
-      <InputField
-        label="Rating (1-5)"
-        placeholder="5"
-        keyboardType="numeric"
-        value={rating}
-        onChangeText={setRating}
-      />
-
-      <InputField
-        label="Notes"
-        placeholder="Optional notes"
-        value={notes}
-        onChangeText={setNotes}
-      />
-
-      <View style={styles.btnWrapper}>
-        <CustomButton
-          title={submitting ? 'Saving...' : 'Add Gig'}
-          onPress={handleSave}
-          disabled={submitting}
+      <View style={styles.card}>
+        <InputField
+          label="Date"
+          placeholder="2026-02-10"
+          value={date}
+          onChangeText={setDate}
         />
+
+        <InputField
+          label="Title"
+          placeholder="Food delivery run"
+          value={title}
+          onChangeText={setTitle}
+        />
+
+        <InputField
+          label="Category"
+          placeholder="Delivery"
+          value={category}
+          onChangeText={setCategory}
+        />
+
+        <View style={styles.row}>
+          <View style={styles.halfField}>
+            <InputField
+              label="Value ($)"
+              placeholder="25.50"
+              keyboardType="numeric"
+              value={value}
+              onChangeText={setValue}
+            />
+          </View>
+
+          <View style={styles.halfField}>
+            <InputField
+              label="Rating (1-5)"
+              placeholder="5"
+              keyboardType="numeric"
+              value={rating}
+              onChangeText={setRating}
+            />
+          </View>
+        </View>
+
+        <InputField
+          label="Notes"
+          placeholder="Optional notes"
+          value={notes}
+          onChangeText={setNotes}
+        />
+
+        <View style={styles.btnWrapper}>
+          <CustomButton
+            title={submitting ? 'Saving...' : 'Add Gig'}
+            onPress={handleSave}
+            disabled={submitting}
+          />
+        </View>
       </View>
     </ScrollView>
   );
@@ -137,35 +164,75 @@ export default function GigEntryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#0F172A',
   },
   content: {
     padding: 20,
     paddingBottom: 40,
   },
+  header: {
+    marginBottom: 18,
+  },
   heading: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    marginBottom: 16,
-    color: '#1e293b',
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#F8FAFC',
+    letterSpacing: 0.2,
+  },
+  subheading: {
+    fontSize: 14,
+    color: '#94A3B8',
+    marginTop: 4,
+  },
+  card: {
+    backgroundColor: '#1E293B',
+    borderRadius: 16,
+    padding: 18,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  halfField: {
+    flex: 1,
+  },
+  errorBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(248, 113, 113, 0.35)',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 14,
   },
   errorText: {
-    backgroundColor: '#fee2e2',
-    color: '#b91c1c',
-    padding: 10,
-    borderRadius: 6,
-    marginBottom: 12,
-    textAlign: 'center',
+    color: '#FCA5A5',
+    fontSize: 13,
+    fontWeight: '500',
+    flex: 1,
+  },
+  successBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(16, 185, 129, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(52, 211, 153, 0.35)',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 14,
   },
   successText: {
-    backgroundColor: '#dcfce7',
-    color: '#15803d',
-    padding: 10,
-    borderRadius: 6,
-    marginBottom: 12,
-    textAlign: 'center',
+    color: '#6EE7B7',
+    fontSize: 13,
+    fontWeight: '500',
+    flex: 1,
   },
   btnWrapper: {
-    marginTop: 12,
+    marginTop: 8,
   },
 });

@@ -24,8 +24,15 @@ function RootLayoutContent() {
 
   if (!isAuthenticated && !inAuthGroup) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" color="#007AFF" />
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: '#0F172A',
+        }}
+      >
+        <ActivityIndicator size="large" color="#10B981" />
       </View>
     );
   }
@@ -34,16 +41,45 @@ function RootLayoutContent() {
     <Tabs
       screenOptions={{
         headerShown: true,
-        tabBarActiveTintColor: '#007AFF',
-        tabBarInactiveTintColor: '#8E8E93',
+        headerStyle: {
+          backgroundColor: '#0F172A',
+          borderBottomWidth: 1,
+          borderBottomColor: '#1E293B',
+          shadowOpacity: 0,
+          elevation: 0,
+        },
+        headerTintColor: '#F8FAFC',
+        headerTitleStyle: {
+          fontWeight: '700',
+          fontSize: 18,
+          letterSpacing: 0.2,
+        },
+        tabBarActiveTintColor: '#10B981',
+        tabBarInactiveTintColor: '#64748B',
+        tabBarStyle: {
+          backgroundColor: '#0F172A',
+          borderTopWidth: 1,
+          borderTopColor: '#1E293B',
+          height: 82,
+          paddingBottom: 24,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600',
+        },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: 'Dashboard',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'home' : 'home-outline'}
+              size={size}
+              color={color}
+            />
           ),
           href: isAuthenticated ? '/' : null,
         }}
@@ -52,8 +88,12 @@ function RootLayoutContent() {
         name="gig-entry"
         options={{
           title: 'Entry',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="add-circle-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'add-circle' : 'add-circle-outline'}
+              size={size}
+              color={color}
+            />
           ),
           href: isAuthenticated ? '/gig-entry' : null,
         }}
@@ -62,8 +102,12 @@ function RootLayoutContent() {
         name="gig-list"
         options={{
           title: 'History',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="list-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'list' : 'list-outline'}
+              size={size}
+              color={color}
+            />
           ),
           href: isAuthenticated ? '/gig-list' : null,
         }}
@@ -72,8 +116,12 @@ function RootLayoutContent() {
         name="gig-metrics"
         options={{
           title: 'Metrics',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="bar-chart-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'bar-chart' : 'bar-chart-outline'}
+              size={size}
+              color={color}
+            />
           ),
           href: isAuthenticated ? '/gig-metrics' : null,
         }}
@@ -82,8 +130,12 @@ function RootLayoutContent() {
         name="gig-documentation"
         options={{
           title: 'Proof',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="camera-outline" size={size} color={color} />
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons
+              name={focused ? 'camera' : 'camera-outline'}
+              size={size}
+              color={color}
+            />
           ),
           href: isAuthenticated ? '/gig-documentation' : null,
         }}

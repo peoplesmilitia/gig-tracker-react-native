@@ -8,7 +8,7 @@ export default function InputField({ label, placeholder, value, onChangeText, ke
       <TextInput
         style={styles.input}
         placeholder={placeholder}
-        placeholderTextColor="#94a3b8"
+        placeholderTextColor="#64748B"
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}
@@ -23,19 +23,20 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
-    color: '#334155',
+    color: '#CBD5E1',
     marginBottom: 6,
+    letterSpacing: 0.2,
   },
   input: {
-    backgroundColor: '#ffffff',
+    backgroundColor: '#0F172A',
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderColor: '#334155',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     fontSize: 15,
-    color: '#0f172a',
+    color: '#F8FAFC',
   },
 });
