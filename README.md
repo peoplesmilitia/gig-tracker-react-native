@@ -4,14 +4,39 @@ A cross-platform mobile app built with React Native and Expo for tracking gig-wo
 
 ## Screenshots
 
+### Dashboard
+View your active record count and quick navigation actions for logging new gigs or capturing proof.
+
 <p align="center">
   <img src="screenshots/Dashboard.png" alt="Gig Tracker Dashboard" width="240" />
-  <img src="screenshots/Add_New_Gig.png" alt="Add New Gig Form" width="240" />
-  <img src="screenshots/Camera_access.png" alt="Camera Access and Proof Screen" width="240" />
 </p>
+
+### Add New Gig
+Log completed shifts with title, category, earnings, date, rating, and notes, with confirmation feedback on save.
+
+<p align="center">
+  <img src="screenshots/Add_New_Gig.png" alt="Add New Gig Form" width="240" />
+</p>
+
+### Gig History
+Review all saved gig records in a scrollable feed with category badges, ratings, and earnings.
+
 <p align="center">
   <img src="screenshots/Gig_History.png" alt="Gig History" width="240" />
+</p>
+
+### Performance Metrics
+Live calculations for total gigs, all-time earnings, average rating, and highest single entry.
+
+<p align="center">
   <img src="screenshots/Gig_Metrics.png" alt="Performance Metrics" width="240" />
+</p>
+
+### Photo Documentation (Proof)
+Manage in-app camera permissions and choose a documentation category (`Delivery Drop-Off`, `Job-Site Condition`, `Item Verification`) before capturing visual proof.
+
+<p align="center">
+  <img src="screenshots/Camera_access.png" alt="Camera Access and Proof Screen" width="240" />
 </p>
 
 ## Features
