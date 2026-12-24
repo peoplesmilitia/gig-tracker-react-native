@@ -2,6 +2,18 @@
 
 A cross-platform mobile app built with React Native and Expo for tracking gig-work shifts, earnings, performance metrics, and photo documentation, paired with a backend API.
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/Dashboard.png" alt="Gig Tracker Dashboard" width="240" />
+  <img src="screenshots/Add_New_Gig.png" alt="Add New Gig Form" width="240" />
+  <img src="screenshots/Camera_access.png" alt="Camera Access and Proof Screen" width="240" />
+</p>
+<p align="center">
+  <img src="screenshots/Gig_History.png" alt="Gig History" width="240" />
+  <img src="screenshots/Gig_Metrics.png" alt="Performance Metrics" width="240" />
+</p>
+
 ## Features
 - **Authentication & Route Protection:** User login and registration with client-side validation (including an 8-character password minimum), protected routes via Expo Router, and automatic logout with a session-expiry message on `401` responses.
 - **Gig Entry & History:** Log completed gigs with title, category, earnings, date, rating, and notes, and review all saved records in a clean scrollable feed.
@@ -18,7 +30,12 @@ A cross-platform mobile app built with React Native and Expo for tracking gig-wo
 
 ## Structure
 - `gig-economy-ui/` — React Native / Expo frontend
+  - `src/app/` — Expo Router screens (`index.jsx`, `login.jsx`, `register.jsx`, `gig-entry.jsx`, `gig-list.jsx`, `gig-metrics.jsx`, `gig-documentation.jsx`, `_layout.jsx`)
+  - `src/components/` — Reusable UI components (`CustomButton.js`, `InputField.js`, `MetricCard.js`)
+  - `src/context/` — App state and session handling (`AuthContext.jsx`, `GigsContext.jsx`)
+  - `src/lib/` — API client and HTTP helpers (`api.js`)
 - `backend/` — Backend API
+- `screenshots/` — App preview images used in this README
 
 ## Tech Stack
 - **Mobile:** React Native, Expo, Expo Router, `@expo/vector-icons`, `expo-image-picker`
