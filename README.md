@@ -39,6 +39,20 @@ Manage in-app camera permissions and choose a documentation category (`Delivery 
   <img src="screenshots/Camera_access.png" alt="Camera Access and Proof Screen" width="240" />
 </p>
 
+### Login
+Authenticate with protected route guards and automatic session-expiry handling on `401` responses.
+
+<p align="center">
+  <img src="screenshots/login.png" alt="Gig Tracker Login Screen" width="240" />
+</p>
+
+### Register
+Create a new account with client-side form validation, including an 8-character password minimum.
+
+<p align="center">
+  <img src="screenshots/register.png" alt="Gig Tracker Register Screen" width="240" />
+</p>
+
 ## Features
 - **Authentication & Route Protection:** User login and registration with client-side validation (including an 8-character password minimum), protected routes via Expo Router, and automatic logout with a session-expiry message on `401` responses.
 - **Gig Entry & History:** Log completed gigs with title, category, earnings, date, rating, and notes, and review all saved records in a clean scrollable feed.
