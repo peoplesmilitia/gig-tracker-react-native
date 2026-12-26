@@ -2,6 +2,12 @@
 
 A cross-platform mobile app built with React Native and Expo for tracking gig-work shifts, earnings, performance metrics, and photo documentation, paired with a backend API.
 
+## Demo
+
+<p align="center">
+  <img src="screenshots/gig-economy-ui.gif" alt="Gig Tracker Demo" width="320" />
+</p>
+
 ## Screenshots
 
 ### Dashboard
@@ -74,7 +80,7 @@ Create a new account with client-side form validation, including an 8-character 
   - `src/context/` — App state and session handling (`AuthContext.jsx`, `GigsContext.jsx`)
   - `src/lib/` — API client and HTTP helpers (`api.js`)
 - `backend/` — Backend API
-- `screenshots/` — App preview images used in this README
+- `screenshots/` — App preview images and demo GIF used in this README
 
 ## Tech Stack
 - **Mobile:** React Native, Expo, Expo Router, `@expo/vector-icons`, `expo-image-picker`
